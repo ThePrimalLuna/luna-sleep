@@ -61,6 +61,11 @@ v59 NOTES
 - Developer docs are in README.md, CLAUDE.md and docs/. Run "npm run check" before releasing.
 - If worker/worker.js changed, paste it into the Cloudflare Worker editor again and Deploy.
 
+v93 NOTES
+- Nothing was released after Nov 6, so the whole unreleased schedule starts again Monday Jan 4, 2027 (by request). Same order, Mon/Wed/Fri, and the same blackout windows (Dec 20-Jan 1, and 7 days around Apr 20, May 3, Aug 24, Oct 2). The Nov 19 double release (RO-01 and A-01) is undone: RO-01 Jan 4, A-01 Jan 6, W-01 Jan 8. Last regular track (S-M3) is now Jul 28, 2028.
+- Gold: Station Zero moves to Dec 20, 2027 to Jan 1, 2028. Untitled Gold moves from 2027 to Dec 20, 2028 to Jan 1, 2029 and is renamed Untitled 2028 Gold. The Den card for Station Zero follows the new dates.
+- Act month labels and album windows recomputed. Guide copy adds "Releases are paused until Monday, January 4, 2027." What's new note added. releases.json regenerated.
+
 v92 NOTES
 - RO-01 and A-01 both moved to Thu Nov 19, 2026 (a one-day double release, by request). W-01 stays Fri Nov 20. Album window starts for both updated to Nov 19. Nothing else in the schedule moved. What's new note added.
 

@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();let f=0;const ok=(c,m)=>{if(!c){f++;console.log('FAIL',m)}else console.log('ok',m)};
+await p.addInitScript(()=>{try{localStorage.setItem('lunaSleep.denAck','1');localStorage.setItem('lunaSleep.cheevoInit','1')}catch(e){}});
+await p.goto('file://'+process.cwd()+'/index.html');await p.waitForTimeout(500);
+const r=await p.evaluate(()=>{const hs=[...document.querySelectorAll('#new-log h4')];const h=hs.find(x=>/v92/.test(x.textContent));const o=hs.find(x=>/v93/.test(x.textContent));const cs=e=>e?getComputedStyle(e).textDecorationLine:'';
+return{v92:h?cs(h):'missing',v92ul:h?cs(h.nextElementSibling):'missing',v93:o?cs(o):'missing'}});
+ok(r.v92==='line-through'&&r.v92ul==='line-through','v92 changelog entry is struck through '+JSON.stringify(r));
+ok(r.v93==='none','newer entry is not struck '+JSON.stringify(r));
+await p.evaluate(()=>goRes('whats-new-history'));await p.waitForTimeout(300);
+const h=await p.evaluate(()=>{const ss=[...document.querySelectorAll('.resbody s')].map(x=>x.textContent);return ss});
+ok(h.some(x=>/v92/.test(x))&&h.some(x=>/both out on Thursday/.test(x)),'history page strikes v92 title and text '+JSON.stringify(h).slice(0,160));
+await b.close();process.exit(f?1:0)})();
